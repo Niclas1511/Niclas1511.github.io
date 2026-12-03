@@ -20,7 +20,12 @@ except ImportError:
 
 ROOT = Path(__file__).resolve().parent
 PAGES_DIR = ROOT / "pages"
-NAV = [("index.html", "Home"), ("notes.html", "Notes & Theses"), ("teaching.html", "Teaching"), ("cv.html", "CV"), ("memory.html", "Memory"), ("runner.html", "Math Run")]
+# Set to True to restore the game pages and their navigation links.
+GAMES_ENABLED = False
+GAME_STEMS = {"memory", "runner"}
+NAV = [("index.html", "Home"), ("notes.html", "Notes & Theses"), ("teaching.html", "Teaching"), ("cv.html", "CV")]
+if GAMES_ENABLED:
+    NAV += [("memory.html", "Memory"), ("runner.html", "Math Run")]
 
 
 def download_note() -> None:
@@ -249,6 +254,8 @@ def main() -> int:
     # Render all sources before writing so invalid metadata leaves outputs intact.
     outputs = []
     for path in sorted([*PAGES_DIR.glob("*.md"), ROOT / "games" / "math-run" / "runner.md"]):
+        if not GAMES_ENABLED and path.stem in GAME_STEMS:
+            continue
         metadata, source = read_page(path)
         body = markdown.markdown(source, extensions=["extra", "sane_lists", "attr_list"], output_format="html")
         target = ROOT / "masters-thesis" / "index.html" if path.stem == "masters-thesis" else ROOT / f"{path.stem}.html"
@@ -257,6 +264,9 @@ def main() -> int:
         sys.exit("No Markdown pages found in pages/.")
     # Download before publishing HTML; the remaining steps only write HTML files.
     download_note()
+    if not GAMES_ENABLED:
+        for stem in GAME_STEMS:
+            (ROOT / f"{stem}.html").unlink(missing_ok=True)
     for target, html in outputs:
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(html, encoding="utf-8")

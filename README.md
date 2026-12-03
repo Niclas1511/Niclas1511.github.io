@@ -106,6 +106,10 @@ to the filename and the language to English.
 
 ## Generate the website
 
+Games are temporarily disabled with `GAMES_ENABLED = False` in `build.py`.
+Their sources and assets are preserved. Set it to `True` and rebuild to restore
+both game pages and navigation links. Disabled builds remove the generated game HTML.
+
 Install Python 3 and the Markdown dependency once:
 
 ```sh
