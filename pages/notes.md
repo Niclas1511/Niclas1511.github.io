@@ -7,6 +7,18 @@ lang: en
 
 ## Mathematical notes
 
+### Cyclotomic numerical semigroups of embedding dimension four are complete intersections {#cyclotomic-numerical-semigroups}
+
+25 November 2026 · Written in English
+{: .work-meta}
+
+A proof that every cyclotomic numerical semigroup of embedding dimension four
+is a complete intersection, using Bresinsky’s presentation, coefficients of the
+formal logarithm of the Hilbert numerator, and Bessel’s inequality.
+
+[Read PDF](documents/paper-e4.pdf)
+{: .work-links}
+
 ### Polynomials without positive roots {#polynomials-without-positive-roots}
 
 15 October 2026 · Written in English
