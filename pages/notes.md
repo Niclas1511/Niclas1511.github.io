@@ -17,6 +17,7 @@ is a complete intersection, using Bresinsky’s presentation, coefficients of th
 formal logarithm of the Hilbert numerator, and Bessel’s inequality.
 
 [Read PDF](documents/paper-e4.pdf)
+[Source & Lean formalization](https://github.com/Niclas1511/cyclotomic-semigroups-e4)
 {: .work-links}
 
 ### Polynomials without positive roots {#polynomials-without-positive-roots}
