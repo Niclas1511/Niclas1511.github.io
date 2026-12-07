@@ -23,7 +23,7 @@ PAGES_DIR = ROOT / "pages"
 # Set to True to restore the game pages and their navigation links.
 GAMES_ENABLED = False
 GAME_STEMS = {"memory", "runner"}
-NAV = [("index.html", "Home"), ("notes.html", "Notes & Theses"), ("teaching.html", "Teaching"), ("cv.html", "CV")]
+NAV = [("index.html", "Home"), ("notes.html", "Publications"), ("teaching.html", "Teaching"), ("cv.html", "CV")]
 if GAMES_ENABLED:
     NAV += [("memory.html", "Memory"), ("runner.html", "Math Run")]
 

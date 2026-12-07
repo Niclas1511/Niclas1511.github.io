@@ -1,5 +1,5 @@
 ---
-title: Notes & Theses
+title: Publications
 subtitle: Niclas Niederdrenk
 lang: en
 ---
